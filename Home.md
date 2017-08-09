@@ -19,7 +19,7 @@ To add dependency in maven, use the following:
 
 ## Table of contents
 
-* [LoggingRequestInterceptor](LoggingRequestInterceptor)
+* [LoggingRequestInterceptor](#loggingrequestinterceptor)
 * CamelCaseToKebabCaseNamingStrategy
 
 ## LoggingRequestInterceptor
