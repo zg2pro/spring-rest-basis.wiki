@@ -8,14 +8,13 @@ spring-rest-basis is compatible with JDK 7 or higher
 
 Still in alpha version through github code, soon will be checked in continuous integration with Travis
 
-<!--
 To add dependency in maven, use the following:
 <dependency>
   <groupId>net.zg2pro.utilities</groupId>
   <artifactId>spring-rest-basis</artifactId>
   <version>1.0</version>
 </dependency>
--->
+
 
 ## Table of contents
 
@@ -24,4 +23,5 @@ To add dependency in maven, use the following:
 
 ## LoggingRequestInterceptor
 
-Use this class as an interceptor to log every request and response used by your RestTemplate
+Use this class as an interceptor to log every request and response used by your RestTemplate, by default logs will appear looking like:
+
