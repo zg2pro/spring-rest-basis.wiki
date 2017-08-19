@@ -16,6 +16,8 @@ To add dependency in maven, use the following:
   <version>1.0</version>
 </dependency>
 ```
+Replace 1.0 by the lastest version number, check: http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml
+
 
 ## Table of contents
 
