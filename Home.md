@@ -11,7 +11,7 @@ Still in alpha version through github code, soon will be checked in continuous i
 To add dependency in maven, use the following:
 ```xml
 <dependency>
-  <groupId>net.zg2pro.utilities</groupId>
+  <groupId>com.github.zg2pro</groupId>
   <artifactId>spring-rest-basis</artifactId>
   <version>1.0</version>
 </dependency>
