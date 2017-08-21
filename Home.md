@@ -22,8 +22,8 @@ Replace v.x by the lastest version number, check: http://central.maven.org/maven
 ## Table of contents
 
 * [LoggingRequestInterceptor](#loggingrequestinterceptor)
-* [CamelCaseToKebabCaseNamingStrategy](#camelCaseToKebabCaseNamingStrategy)
-* [RestTemplateErrorHandler](#restTemplateErrorHandler)
+* [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
+* [RestTemplateErrorHandler](#resttemplateerrorhandler)
 
 ## LoggingRequestInterceptor
 
@@ -71,11 +71,11 @@ restTemplate.setMessageConverters(messageConverters);
 
 ## RestTemplateErrorHandler
 
-This handler implementing org.springframework.web.client.ResponseErrorHandler enables java exceptions transmission from server side to client side. Depending on whether the exception raised server side is available in the classpath of your client virtual machine, you will have or won't have the complete stack trace + an actual instance of the exception class.
-id est: 
-let's throw "new LambdaException(msg)" anywhere server side, now:
-case 1 : LambdaException.class is NOT available in your client classpath. Then calling your spring RestTemplate (or Zg2proRestTemplate) will therefore throw a "RestTemplateException" having a "StackTracedException" as a cause. This StackTracedException contains in its stacktrace all the elements (description and line numbers) of the original LambdaException.
-case 2 : LambdaException.class is available in your client classpath, everything from case 1 still happens + the StackTracedException cause is a LambaException.
+This handler implementing org.springframework.web.client.ResponseErrorHandler enables java exceptions transmission from server side to client side. Depending on whether the exception raised server side is available in the classpath of your client virtual machine, you will have or won't have the complete stack trace + an actual instance of the exception class.<br/>
+id est: <br/>
+let's throw "new LambdaException(msg)" anywhere server side, now:<br/>
+__case 1 :__ LambdaException.class is NOT available in your client classpath. Then calling your spring RestTemplate (or Zg2proRestTemplate) will therefore throw a "RestTemplateException" having a "StackTracedException" as a cause. This StackTracedException contains in its stacktrace all the elements (description and line numbers) of the original LambdaException.<br/>
+__case 2 :__ LambdaException.class is available in your client classpath, everything from case 1 still happens + the StackTracedException cause is a LambaException.
 
 example using it client side: 
 ```java
