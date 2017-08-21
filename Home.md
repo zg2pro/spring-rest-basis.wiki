@@ -13,16 +13,17 @@ To add dependency in maven, use the following:
 <dependency>
   <groupId>com.github.zg2pro</groupId>
   <artifactId>spring-rest-basis</artifactId>
-  <version>1.0</version>
+  <version>v.x</version>
 </dependency>
 ```
-Replace 1.0 by the lastest version number, check: http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml
+Replace v.x by the lastest version number, check: http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml
 
 
 ## Table of contents
 
 * [LoggingRequestInterceptor](#loggingrequestinterceptor)
 * [CamelCaseToKebabCaseNamingStrategy](#camelCaseToKebabCaseNamingStrategy)
+* [RestTemplateErrorHandler](#restTemplateErrorHandler)
 
 ## LoggingRequestInterceptor
 
@@ -66,4 +67,34 @@ List<HttpMessageConverter<?>> messageConverters = new ArrayList<>();
 MappingJackson2HttpMessageConverter jackson2Http = new MappingJackson2HttpMessageConverter(jsonMapper);
 messageConverters.add(0, jackson2Http);
 restTemplate.setMessageConverters(messageConverters);
+```
+
+## RestTemplateErrorHandler
+
+This handler implementing org.springframework.web.client.ResponseErrorHandler enables java exceptions transmission from server side to client side. Depending on whether the exception raised server side is available in the classpath of your client virtual machine, you will have or won't have the complete stack trace + an actual instance of the exception class.
+id est: 
+let's throw "new LambdaException(msg)" anywhere server side, now:
+case 1 : LambdaException.class is NOT available in your client classpath. Then calling your spring RestTemplate (or Zg2proRestTemplate) will therefore throw a "RestTemplateException" having a "StackTracedException" as a cause. This StackTracedException contains in its stacktrace all the elements (description and line numbers) of the original LambdaException.
+case 2 : LambdaException.class is available in your client classpath, everything from case 1 still happens + the StackTracedException cause is a LambaException.
+
+example using it client side: 
+```java
+try {
+  restTemplate.getForObject("your-service-url", ReturnedStructure.class);
+} catch (RestTemplateException rte) {
+  StackTracedException ste = (StackTracedException) rte.getCause();
+  NullPointerException npe = (NullPointerException) ste.getCause();
+  throw npe;
+}
+```
+
+Declaring the RestTemplateErrorHandler is pretty straight forward, just
+```java
+restTemplate.setErrorHandler(new RestTemplateErrorHandler());
+```
+and on your server-side, create this kind of class decorated with org.springframework.web.bind.annotation.ControllerAdvice, inside a package read by your spring component scan:
+```java
+@ControllerAdvice
+class ServiceAdvisor extends Zg2proRestServerExceptionsHandler {
+}
 ```
