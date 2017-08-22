@@ -21,11 +21,11 @@ Replace v.x by the lastest version number, check: http://central.maven.org/maven
 
 ## Table of contents
 
-* [LoggingRequestInterceptor](#loggingrequestinterceptor)
+* [LoggingRequestInterceptor / LoggingRequestFactoryFactory](#loggingrequestinterceptor)
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
 
-## LoggingRequestInterceptor
+## LoggingRequestInterceptor and LoggingRequestFactoryFactory
 
 Use this class as an interceptor to log every request and response used by your RestTemplate, by default logs will appear looking like:
 ```logs
@@ -52,6 +52,12 @@ restTemplate.setRequestFactory(new InterceptingClientHttpRequestFactory(
        lInterceptors
 ));
 ```
+
+LoggingRequestFactoryFactory helps you skip the above code if you need, then, to produce a LoggingRequestFactory, just do 
+```java
+restTemplate.setRequestFactory(LoggingRequestFactoryFactory.build());
+```
+
 and add an slf4j implementation to your framework like log4j.
 
 ## CamelCaseToKebabCaseNamingStrategy
