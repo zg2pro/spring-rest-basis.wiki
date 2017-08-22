@@ -21,7 +21,7 @@ Replace v.x by the lastest version number, check: http://central.maven.org/maven
 
 ## Table of contents
 
-* [LoggingRequestInterceptor / LoggingRequestFactoryFactory](#loggingrequestinterceptor)
+* [LoggingRequestInterceptor / LoggingRequestFactoryFactory](#loggingrequestinterceptor-and-loggingrequestfactoryfactory)
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
 
@@ -52,7 +52,7 @@ restTemplate.setRequestFactory(new InterceptingClientHttpRequestFactory(
        lInterceptors
 ));
 ```
-
+**OR**
 LoggingRequestFactoryFactory helps you skip the above code if you need, then, to produce a LoggingRequestFactory, just do 
 ```java
 restTemplate.setRequestFactory(LoggingRequestFactoryFactory.build());
