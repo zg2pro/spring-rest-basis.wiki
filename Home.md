@@ -16,7 +16,7 @@ To add dependency in maven, use the following:
   <version>v.x</version>
 </dependency>
 ```
-Replace v.x by the lastest version number, check: http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml
+Replace v.x by the lastest version number, check ![central maven's metadata](http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml)
 
 
 ## Table of contents
@@ -53,7 +53,8 @@ restTemplate.setRequestFactory(new InterceptingClientHttpRequestFactory(
 ));
 ```
 **OR**
-LoggingRequestFactoryFactory helps you skip the above code if you need, then, to produce a LoggingRequestFactory, just do 
+
+quicker: LoggingRequestFactoryFactory helps you skip the above code if you need, then, to produce a LoggingRequestFactory, just do 
 ```java
 restTemplate.setRequestFactory(LoggingRequestFactoryFactory.build());
 ```
