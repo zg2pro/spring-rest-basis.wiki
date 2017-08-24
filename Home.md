@@ -112,7 +112,7 @@ class ServiceAdvisor extends Zg2proRestServerExceptionsHandler {
 
 2 exchange methods series have been added to a classic spring RestTemplate :
 
-1- The **Path getForObject(...)** methods, streaming downloads of files on jvm's host disk
+1- The **Path getForObject(...)** methods, streaming downloads of files on jvm's host disk<br/>
 2- The **<T> T postForPath(...)** methods, streaming uploads of files located on a disk toward the rest server
 
 These two methods help dealing with big files (up to several GB as long as there is no session timeout from the server), which
