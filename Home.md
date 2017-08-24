@@ -2,7 +2,7 @@
 
 spring-rest-basis is a utility configuration of spring's RestTemplate when implementing a Restful infrastructure, it includes goodies for ssl, auto translation of variables from java to json, logging
 
-spring-rest-basis is compatible with JDK 7 or higher
+spring-rest-basis is compatible with JDK 8 or higher
 
 ## Latest Release
 
