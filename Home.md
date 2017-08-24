@@ -24,6 +24,7 @@ Replace v.x by the lastest version number, check ![central maven's metadata](htt
 * [LoggingRequestInterceptor / LoggingRequestFactoryFactory](#loggingrequestinterceptor-and-loggingrequestfactoryfactory)
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
+* [Zg2proRestTemplate streaming features](#zg2proresttemplate-streaming-features)
 
 ## LoggingRequestInterceptor and LoggingRequestFactoryFactory
 
@@ -105,3 +106,18 @@ and on your server-side, create this kind of class decorated with org.springfram
 class ServiceAdvisor extends Zg2proRestServerExceptionsHandler {
 }
 ```
+
+
+## Zg2proTemplate files streaming features
+
+2 exchange methods series have been added to a classic spring RestTemplate :
+
+1- The **Path getForObject(...)** methods, streaming downloads of files on jvm's host disk
+2- The **<T> T postForPath(...)** methods, streaming uploads of files located on a disk toward the rest server
+
+These two methods help dealing with big files (up to several GB as long as there is no session timeout from the server), which
+was not well managed in spring's RestTemplate. Using these two methods, you'll avoid overwhelming your java memory or host's RAM memory, 
+using your disk, and will also manage better great traffic of files on your system.
+
+Using it should not be too hard, just use a Path object as an argument of the method when you want to upload a file, and call the right
+method, retrieving a Path object when you want to download.
