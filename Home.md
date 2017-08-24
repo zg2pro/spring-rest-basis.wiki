@@ -108,7 +108,7 @@ class ServiceAdvisor extends Zg2proRestServerExceptionsHandler {
 ```
 
 
-## Zg2proTemplate files streaming features
+## Zg2proRestTemplate files streaming features
 
 2 exchange methods series have been added to a classic spring RestTemplate :
 
