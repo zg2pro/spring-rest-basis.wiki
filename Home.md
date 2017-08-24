@@ -79,7 +79,9 @@ restTemplate.setMessageConverters(messageConverters);
 
 ## RestTemplateErrorHandler
 
-This handler implementing org.springframework.web.client.ResponseErrorHandler enables java exceptions transmission from server side to client side. Depending on whether the exception raised server side is available in the classpath of your client virtual machine, you will have or won't have the complete stack trace + an actual instance of the exception class.<br/>
+This handler implementing org.springframework.web.client.ResponseErrorHandler enables java exceptions transmission from server side
+ to client side. You will have the complete stack trace + Depending on whether the exception raised server side is available in the classpath of your client virtual machine,
+ an actual instance of the exception class.<br/>
 id est: <br/>
 let's throw "new LambdaException(msg)" anywhere server side, now:<br/>
 __case 1__ : LambdaException.class is NOT available in your client classpath. Then calling your spring RestTemplate (or Zg2proRestTemplate) will therefore throw a "RestTemplateException" having a "StackTracedException" as a cause. This StackTracedException contains in its stacktrace all the elements (description and line numbers) of the original LambdaException.<br/>
@@ -91,8 +93,8 @@ try {
   restTemplate.getForObject("your-service-url", ReturnedStructure.class);
 } catch (RestTemplateException rte) {
   StackTracedException ste = (StackTracedException) rte.getCause();
-  NullPointerException npe = (NullPointerException) ste.getCause();
-  throw npe;
+  LambdaException le = (LambdaException) ste.getCause();
+  throw le;
 }
 ```
 
