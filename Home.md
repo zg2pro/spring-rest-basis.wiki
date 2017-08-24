@@ -24,7 +24,7 @@ Replace v.x by the lastest version number, check ![central maven's metadata](htt
 * [LoggingRequestInterceptor / LoggingRequestFactoryFactory](#loggingrequestinterceptor-and-loggingrequestfactoryfactory)
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
-* [Zg2proRestTemplate streaming features](#zg2proresttemplate-streaming-features)
+* [Zg2proRestTemplate streaming features](#zg2proresttemplate-files-streaming-features)
 
 ## LoggingRequestInterceptor and LoggingRequestFactoryFactory
 
