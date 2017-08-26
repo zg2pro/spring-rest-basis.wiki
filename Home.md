@@ -6,8 +6,6 @@ spring-rest-basis is compatible with JDK 8 or higher
 
 ## Latest Release
 
-Still in alpha version through github code, soon will be checked in continuous integration with Travis
-
 To add dependency in maven, use the following:
 ```xml
 <dependency>
@@ -16,7 +14,7 @@ To add dependency in maven, use the following:
   <version>v.x</version>
 </dependency>
 ```
-Replace v.x by the lastest version number, check ![central maven's metadata](http://central.maven.org/maven2/com/github/zg2pro/spring-rest-basis/maven-metadata.xml)
+Replace v.x by the lastest version number, check central maven
 
 
 ## Table of contents
