@@ -23,6 +23,7 @@ Replace v.x by the lastest version number, check central maven
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
 * [Zg2proRestTemplate streaming features](#zg2proresttemplate-files-streaming-features)
+* [PreAuthorizeAllRemoteStrategy](#preAuthorizeAllRemoteStrategy)
 
 ## LoggingRequestInterceptor and LoggingRequestFactoryFactory
 
@@ -121,3 +122,23 @@ using your disk, and will also manage better great traffic of files on your syst
 
 Using it should not be too hard, just use a Path object as an argument of the method when you want to upload a file, and call the right
 method, retrieving a Path object when you want to download.
+
+## PreAuthorizeAllRemoteStrategy
+
+This class will help you to check upon each build (if you use it jointly with
+a maven plugin) or upon each app start (if you want to declare a bean in spring configuration)
+whether all your remote methods have been secured with a set of permissions
+
+Conditions to make it work: your remote signatures must be placed in a
+dedicated interface suffixed with "Remote" your local signatures must be
+placed in an interface suffixed with "Local" however you can always extend
+Remote or Local to have intermediary interfaces before declaring your
+implementing class (for instance HelloWorldServiceImpl implements
+HelloWorldServiceWebService, HelloWorldServiceLocal and
+HelloWorldServiceWebService extends HelloWorldServiceRemote).
+
+You should also implement org.springframework.security.access.expression.method.MethodSecurityExpressionOperations
+as well as org.springframework.security.access.expression.method.MethodSecurityExpressionHandler, this will help
+you binding your annotations using a permissions enumeration, to the usage of PreAuthorize.
+
+After the class is built, just run processVerification().
