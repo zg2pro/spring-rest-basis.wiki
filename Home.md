@@ -16,6 +16,16 @@ To add dependency in maven, use the following:
 ```
 Replace v.x by the lastest version number, check central maven
 
+If you need to do ssl between your client and server and manage it by code (you could also manage it at container level),
+then you would have to rather include the following artifact:
+```xml
+<dependency>
+  <groupId>com.github.zg2pro</groupId>
+  <artifactId>spring-rest-basis-ssl</artifactId>
+  <version>v.x</version>
+</dependency>
+```
+
 
 ## Table of contents
 
