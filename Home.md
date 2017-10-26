@@ -33,6 +33,7 @@ then you would have to rather include the following artifact:
 * [CamelCaseToKebabCaseNamingStrategy](#camelcasetokebabcasenamingstrategy)
 * [RestTemplateErrorHandler](#resttemplateerrorhandler)
 * [Zg2proRestTemplate streaming features](#zg2proresttemplate-files-streaming-features)
+* [Zg2proRestSslTemplate and UnloadedKeystore](#zg2prorestssltemplate-and-unloadedkeystore)
 
 ## LoggingRequestInterceptor and LoggingRequestFactoryFactory
 
@@ -131,3 +132,17 @@ using your disk, and will also manage better great traffic of files on your syst
 
 Using it should not be too hard, just use a Path object as an argument of the method when you want to upload a file, and call the right
 method, retrieving a Path object when you want to download.
+
+
+
+## Zg2proRestSslTemplate and UnloadedKeystore
+
+In case the Rest server is secured you may want to implement a keystore reading associated to your Rest client (you also could
+manage it at container level). If you want the ssl layer to be handled in the code, a solution is to use directly a Zg2proRestSslTemplate.
+Zg2proRestSslTemplate's constructor will always take a UnloadedKeystore input. This input contains the information on how to open
+your keystore file and where it is located in your classpath or in the filesystem.
+
+All the features provided by Zg2proRestTemplate will also work in the extended version.
+
+If you want to use this class, pay attention at using a different artifact: it should be spring-rest-basis-ssl instead of spring-rest-basis.
+
